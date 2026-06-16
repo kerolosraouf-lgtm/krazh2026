@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نظام إدارة الفرقة الأولى - مهرجان الكرازة 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 80px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .creator-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: background 0.2s;
+        }
+
+        .theme-toggle:active {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.75rem;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .btn {
+            padding: 0.875rem 1.25rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-scan {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .group-section {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .group-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .group-count {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .student-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .student-card.present {
+            border-right: 4px solid var(--success);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .student-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .student-group-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            margin-top: 0.25rem;
+        }
+
+        .qr-code {
+            width: 70px;
+            height: 70px;
+            background: white;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .qr-code:hover {
+            transform: scale(1.1);
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .student-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .detail-row i {
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .card-actions .btn {
+            flex: 1;
+            padding: 0.6rem;
+            font-size: 0.85rem;
+        }
+
+        .attendance-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .attendance-toggle.absent {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .attendance-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: var(--secondary);
+            border-radius: 9999px;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .attendance-toggle.present .toggle-switch {
+            background: var(--success);
+        }
+
+        .attendance-toggle.present .toggle-switch::after {
+            transform: translateX(-20px);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.95);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--bg);
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .modal-footer {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .modal-footer .btn {
+            flex: 1;
+        }
+
+        .fab-container {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 90;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .fab:active {
+            transform: scale(0.9);
+        }
+
+        .fab-scan {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--surface);
+            color: var(--text);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border-right: 4px solid var(--success);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 2000;
+            font-weight: 600;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            border-right-color: var(--danger);
+        }
+
+        .toast.info {
+            border-right-color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 640px) {
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .fab-container {
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+            
+            .fab {
+                width: 56px;
+                height: 56px;
+            }
+
+            .header-title {
+                font-size: 1.25rem;
+            }
+
+            .stat-value {
+                font-size: 1.25rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+        }
+
+        .export-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .export-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            min-width: 150px;
+            display: none;
+            z-index: 50;
+            margin-top: 0.5rem;
+        }
+
+        .export-dropdown.show {
+            display: block;
+        }
+
+        .export-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .export-item:hover {
+            background: var(--bg);
+        }
+
+        .export-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .export-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        #qr-reader {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px dashed var(--primary);
+            background: var(--bg);
+        }
+
+        #qr-reader video {
+            border-radius: 12px;
+        }
+
+        .scan-status {
+            text-align: center;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .scan-status.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+            display: block;
+        }
+
+        .scan-status.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            display: block;
+        }
+
+        .qr-preview-modal .modal {
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .qr-preview-large {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 1rem auto;
+            display: inline-block;
+        }
+
+        .qr-preview-large img {
+            width: 250px;
+            height: 250px;
+        }
+
+        .qr-preview-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .qr-preview-info {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .reset-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-top">
+                <div>
+                    <h1 class="header-title">كشف الفرقة الأولى</h1>
+                    <div class="header-subtitle">مهرجان الكرازة المرقسية 2026</div>
+                    <div class="creator-badge" style="margin-top: 0.5rem;">
+                        <i class="fas fa-code"></i> Kerolos Raouf
+                    </div>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalStudents">0</span>
+                    <span class="stat-label">إجمالي الخدام</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="presentCount">0</span>
+                    <span class="stat-label">الحضور</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="absentCount">0</span>
+                    <span class="stat-label">الغائبون</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="controls">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="بحث بالاسم أو رقم الهاتف..." oninput="filterStudents()">
+        </div>
+        <button class="btn btn-scan" onclick="openScanner()">
+            <i class="fas fa-qrcode"></i> مسح QR
+        </button>
+        <button class="btn btn-primary" onclick="openModal()">
+            <i class="fas fa-plus"></i> إضافة خادم
+        </button>
+        <div class="export-menu">
+            <button class="btn btn-secondary" onclick="toggleExport()">
+                <i class="fas fa-download"></i> تصدير
+            </button>
+            <div class="export-dropdown" id="exportDropdown">
+                <div class="export-item" onclick="exportData('json')">
+                    <i class="fas fa-file-code"></i> JSON
+                </div>
+                <div class="export-item" onclick="exportData('csv')">
+                    <i class="fas fa-file-csv"></i> CSV
+                </div>
+                <div class="export-item" onclick="resetAttendance()">
+                    <i class="fas fa-redo"></i> تصفير الحضور
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="appContainer"></div>
+
+    <div class="fab-container">
+        <button class="fab fab-scan" onclick="openScanner()" title="مسح QR">
+            <i class="fas fa-qrcode"></i>
+        </button>
+        <button class="fab" onclick="openModal()" title="إضافة خادم">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">إضافة خادم جديد</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="studentForm" onsubmit="saveStudent(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="studentId">
+                    <div class="form-group">
+                        <label class="form-label">الاسم بالكامل</label>
+                        <input type="text" class="form-input" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-input" id="studentPhone" required pattern="[0-9]{11}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تاريخ الميلاد</label>
+                        <input type="date" class="form-input" id="studentBirthdate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المجموعة</label>
+                        <select class="form-select" id="studentGroup" required>
+                            <option value="1">المجموعة الأولى</option>
+                            <option value="2">المجموعة الثانية</option>
+                            <option value="3">المجموعة الثالثة</option>
+                            <option value="4">المجموعة الرابعة</option>
+                            <option value="5">المجموعة الخامسة</option>
+                            <option value="6">المجموعة السادسة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-success">حفظ البيانات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="scannerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-qrcode"></i> مسح QR للحضور
+                </h2>
+                <button class="modal-close" onclick="closeScanner()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 1rem;">
+                    وجّه الكاميرا نحو رمز QR الخاص بالخادم
+                </p>
+                <div id="qr-reader"></div>
+                <div class="scan-status" id="scanStatus"></div>
+                <div class="quick-actions">
+                    <button class="btn btn-secondary" onclick="manualScanInput()">
+                        <i class="fas fa-keyboard"></i> إدخال يدوي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay qr-preview-modal" id="qrPreviewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">رمز QR الخاص بالخادم</h2>
+                <button class="modal-close" onclick="closeQRPreview()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="qrPreviewBody"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">تمت العملية بنجاح</span>
+    </div>
+
+    <script>
+        const defaultStudents = [
+            { id: 1, group: 1, name: "أوريليو بولا", phone: "01282269283", birthdate: "2018-08-08", present: false },
+            { id: 2, group: 1, name: "جوزيف فيوز", phone: "01279046854", birthdate: "2017-02-22", present: false },
+            { id: 3, group: 1, name: "شوندي رامي", phone: "01224580712", birthdate: "2017-05-01", present: false },
+            { id: 4, group: 1, name: "أنستاسيا وهيب", phone: "01286849300", birthdate: "2017-08-30", present: false },
+            { id: 5, group: 1, name: "جوستينا يوسف", phone: "01029252111", birthdate: "2017-11-10", present: false },
+            { id: 6, group: 1, name: "سارة رأفت", phone: "0127463382", birthdate: "2018-10-01", present: false },
+            { id: 7, group: 1, name: "مينا ستيفن", phone: "01273833193", birthdate: "2018-06-05", present: false },
+            { id: 8, group: 2, name: "أفرونيم", phone: "01221733154", birthdate: "2018-01-01", present: false },
+            { id: 9, group: 2, name: "ماروكا عادلة", phone: "01276039780", birthdate: "2017-11-11", present: false },
+            { id: 10, group: 2, name: "مارينا مينا", phone: "01206644893", birthdate: "2018-07-30", present: false },
+            { id: 11, group: 2, name: "أمين أيمن", phone: "01220446559", birthdate: "2018-06-07", present: false },
+            { id: 12, group: 2, name: "أمجد أيمن", phone: "01220446559", birthdate: "2018-06-07", present: false },
+            { id: 13, group: 2, name: "هدرا سمير", phone: "01273795864", birthdate: "2017-12-20", present: false },
+            { id: 14, group: 3, name: "أشرف فلافيان", phone: "01284882186", birthdate: "2018-09-30", present: false },
+            { id: 15, group: 3, name: "أفينا أبونوب", phone: "01201760785", birthdate: "2017-08-10", present: false },
+            { id: 16, group: 3, name: "بارثولوميو هيثم", phone: "01226560223", birthdate: "2017-01-14", present: false },
+            { id: 17, group: 3, name: "بورون مينا", phone: "01221414633", birthdate: "2018-01-30", present: false },
+            { id: 18, group: 3, name: "بالفي فادي", phone: "01229644135", birthdate: "2018-06-22", present: false },
+            { id: 19, group: 3, name: "باتريك وائل", phone: "01288565150", birthdate: "2018-02-13", present: false },
+            { id: 20, group: 3, name: "فيلوباتر عماد", phone: "01210061205", birthdate: "2017-08-05", present: false },
+            { id: 21, group: 4, name: "فيلومينا مينا", phone: "01286699060", birthdate: "2018-01-18", present: false },
+            { id: 22, group: 4, name: "فركندا فادي", phone: "01223979924", birthdate: "2018-05-18", present: false },
+            { id: 23, group: 4, name: "يوانا مجدي", phone: "01271345935", birthdate: "2017-03-14", present: false },
+            { id: 24, group: 4, name: "إيرينا فهمي", phone: "01284363703", birthdate: "2017-07-16", present: false },
+            { id: 25, group: 4, name: "بورون ميشيل", phone: "01229435352", birthdate: "2018-11-27", present: false },
+            { id: 26, group: 4, name: "كاروس ريمون", phone: "01286694836", birthdate: "2017-03-14", present: false },
+            { id: 27, group: 4, name: "باتريك ملاك", phone: "01210511399", birthdate: "2017-09-20", present: false },
+            { id: 28, group: 5, name: "بولا سعيد", phone: "01278001792", birthdate: "2017-12-10", present: false },
+            { id: 29, group: 5, name: "فكي شادي", phone: "01200744859", birthdate: "2017-06-07", present: false },
+            { id: 30, group: 5, name: "رامي راضي", phone: "01288903399", birthdate: "2018-08-27", present: false },
+            { id: 31, group: 5, name: "ميليجي جرجس", phone: "01289143246", birthdate: "2017-10-20", present: false },
+            { id: 32, group: 5, name: "مارك ميلاد", phone: "01204659587", birthdate: "2017-04-12", present: false },
+            { id: 33, group: 5, name: "مريم ميلاد", phone: "01204659587", birthdate: "2017-04-12", present: false },
+            { id: 34, group: 6, name: "كاروس شنودة", phone: "01278352642", birthdate: "2017-05-28", present: false },
+            { id: 35, group: 6, name: "كيرك شنودة", phone: "01278352642", birthdate: "2018-06-09", present: false },
+            { id: 36, group: 6, name: "مارينا مرزق", phone: "01225902639", birthdate: "2018-01-01", present: false },
+            { id: 37, group: 6, name: "فيلومينا فادي", phone: "01286366822", birthdate: "2018-09-27", present: false },
+            { id: 38, group: 6, name: "توماس مينا", phone: "01066737725", birthdate: "2017-10-17", present: false }
+        ];
+
+        let students = JSON.parse(localStorage.getItem('studentsData')) || defaultStudents;
+        let currentEditId = null;
+        let html5QrcodeScanner = null;
+
+        function saveData() {
+            localStorage.setItem('studentsData', JSON.stringify(students));
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('presentCount').textContent = students.filter(s => s.present).length;
+            document.getElementById('absentCount').textContent = students.filter(s => !s.present).length;
+        }
+
+        function toArabicNumerals(num) {
+            return num.toString().replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'غير محدد';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function getQRData(student) {
+            return `SERVANT_ID:${student.id}|NAME:${student.name}|GROUP:${student.group}|PHONE:${student.phone}`;
+        }
+
+        function getQRUrl(student) {
+            const data = getQRData(student);
+            return `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(data)}&color=2563eb&bgcolor=ffffff`;
+        }
+
+        function renderApp(filterText = '') {
+            const container = document.getElementById('appContainer');
+            container.innerHTML = '';
+            
+            const filteredStudents = students.filter(s => 
+                s.name.includes(filterText) || s.phone.includes(filterText)
+            );
+
+            const groups = [1, 2, 3, 4, 5, 6];
+            
+            groups.forEach(groupNum => {
+                const groupStudents = filteredStudents.filter(s => s.group === groupNum);
+                if (groupStudents.length === 0 && filterText === '') return;
+
+                const section = document.createElement('div');
+                section.className = 'group-section';
+                
+                const header = document.createElement('div');
+                header.className = 'group-header';
+                header.innerHTML = `
+                    <div class="group-title">
+                        <i class="fas fa-users"></i>
+                        المجموعة ${toArabicNumerals(groupNum)}
+                    </div>
+                    <span class="group-count">${toArabicNumerals(groupStudents.length)} خادم</span>
+                `;
+                section.appendChild(header);
+
+                const grid = document.createElement('div');
+                grid.className = 'students-grid';
+
+                if (groupStudents.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <p>لا توجد نتائج مطابقة للبحث</p>
+                        </div>
+                    `;
+                } else {
+                    groupStudents.forEach(student => {
+                        const card = document.createElement('div');
+                        card.className = `student-card ${student.present ? 'present' : ''}`;
+                        card.innerHTML = `
+                            <div class="card-top">
+                                <div>
+                                    <div class="student-name">${student.name}</div>
+                                    <span class="student-group-badge">المجموعة ${toArabicNumerals(student.group)}</span>
+                                </div>
+                                <div class="qr-code" onclick="showQRPreview(${student.id})">
+                                    <img src="${getQRUrl(student)}" alt="QR Code" loading="lazy">
+                                </div>
+                            </div>
+                            
+                            <div class="attendance-toggle ${student.present ? 'present' : 'absent'}" onclick="toggleAttendance(${student.id})">
+                                <span class="attendance-label">
+                                    <i class="fas ${student.present ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                                    ${student.present ? 'حاضر' : 'غائب'}
+                                </span>
+                                <div class="toggle-switch"></div>
+                            </div>
+
+                            <div class="student-details">
+                                <div class="detail-row">
+                                    <i class="fas fa-phone"></i>
+                                    <span>${student.phone}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <i class="fas fa-birthday-cake"></i>
+                                    <span>${formatDate(student.birthdate)}</span>
+                                </div>
+                            </div>
+
+                            <div class="card-actions">
+                                <button class="btn btn-warning" onclick="openModal(${student.id})">
+                                    <i class="fas fa-edit"></i> تعديل
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteStudent(${student.id})">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        `;
+                        grid.appendChild(card);
+                    });
+                }
+                
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+            
+            updateStats();
+        }
+
+        function toggleAttendance(id) {
+            const student = students.find(s => s.id === id);
+            if (student) {
+                student.present = !student.present;
+                saveData();
+                renderApp(document.getElementById('searchInput').value);
+                showToast(student.present ? `✅ تم تسجيل حضور: ${student.name}` : `❌ تم تسجيل غياب: ${student.name}`, student.present ? 'success' : 'error');
+            }
+        }
+
+        function deleteStudent(id) {
+            if (confirm('هل أنت متأكد من رغبتك في حذف هذا الخادم؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                students = students.filter(s => s.id !== id);
+                saveData();
+                renderApp(document.getElementById('searchInput').value);
+                showToast('تم حذف الخادم بنجاح');
+            }
+        }
+
+        function openModal(id = null) {
+            currentEditId = id;
+            const modal = document.getElementById('studentModal');
+            const title = document.getElementById('modalTitle');
+            
+            if (id) {
+                const student = students.find(s => s.id === id);
+                title.textContent = 'تعديل بيانات الخادم';
+                document.getElementById('studentId').value = student.id;
+                document.getElementById('studentName').value = student.name;
+                document.getElementById('studentPhone').value = student.phone;
+                document.getElementById('studentBirthdate').value = student.birthdate;
+                document.getElementById('studentGroup').value = student.group;
+            } else {
+                title.textContent = 'إضافة خادم جديد';
+                document.getElementById('studentForm').reset();
+                document.getElementById('studentId').value = '';
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('studentModal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        function saveStudent(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('studentName').value.trim();
+            const phone = document.getElementById('studentPhone').value.trim();
+            const birthdate = document.getElementById('studentBirthdate').value;
+            const group = parseInt(document.getElementById('studentGroup').value);
+            
+            if (currentEditId) {
+                const index = students.findIndex(s => s.id === currentEditId);
+                if (index !== -1) {
+                    students[index] = { ...students[index], name, phone, birthdate, group };
+                    showToast('تم تحديث البيانات بنجاح');
+                }
+            } else {
+                const newId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
+                students.push({ id: newId, group, name, phone, birthdate, present: false });
+                showToast('تم إضافة الخادم بنجاح');
+            }
+            
+            saveData();
+            renderApp(document.getElementById('searchInput').value);
+            closeModal();
+        }
+
+        function filterStudents() {
+            const searchText = document.getElementById('searchInput').value.trim();
+            renderApp(searchText);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const icon = toast.querySelector('i');
+            
+            toastMessage.textContent = message;
+            toast.className = `toast show ${type === 'error' ? 'error' : type === 'info' ? 'info' : ''}`;
+            icon.className = type === 'error' ? 'fas fa-exclamation-circle' : type === 'info' ? 'fas fa-info-circle' : 'fas fa-check-circle';
+            
+            if (navigator.vibrate && type === 'success') {
+                navigator.vibrate(200);
+            }
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function toggleExport() {
+            document.getElementById('exportDropdown').classList.toggle('show');
+        }
+
+        function exportData(format) {
+            if (format === 'json') {
+                const dataStr = JSON.stringify(students, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', 'students_data.json');
+                linkElement.click();
+            } else if (format === 'csv') {
+                let csv = 'ID,Name,Phone,Birthdate,Group,Present\n';
+                students.forEach(s => {
+                    csv += `${s.id},"${s.name}","${s.phone}","${s.birthdate}",${s.group},${s.present}\n`;
+                });
+                const dataUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', 'students_data.csv');
+                linkElement.click();
+            }
+            document.getElementById('exportDropdown').classList.remove('show');
+            showToast('تم تصدير البيانات بنجاح');
+        }
+
+        function resetAttendance() {
+            if (confirm('هل أنت متأكد من تصفير الحضور لجميع الخدام؟')) {
+                students.forEach(s => s.present = false);
+                saveData();
+                renderApp(document.getElementById('searchInput').value);
+                showToast('تم تصفير الحضور بنجاح', 'info');
+            }
+            document.getElementById('exportDropdown').classList.remove('show');
+        }
+
+        function showQRPreview(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+            
+            const body = document.getElementById('qrPreviewBody');
+            body.innerHTML = `
+                <div class="qr-preview-name">${student.name}</div>
+                <div class="qr-preview-info">المجموعة ${toArabicNumerals(student.group)} - ${student.phone}</div>
+                <div class="qr-preview-large">
+                    <img src="${getQRUrl(student)}" alt="QR Code">
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">
+                    يمكن طباعة هذا الرمز واستخدامه لتسجيل الحضور
+                </p>
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="printQR(${student.id})">
+                    <i class="fas fa-print"></i> طباعة الرمز
+                </button>
+            `;
+            
+            document.getElementById('qrPreviewModal').classList.add('active');
+        }
+
+        function closeQRPreview() {
+            document.getElementById('qrPreviewModal').classList.remove('active');
+        }
+
+        function printQR(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+            
+            const printWindow = window.open('', '', 'width=400,height=500');
+            printWindow.document.write(`
+                <html dir="rtl">
+                <head>
+                    <title>QR - ${student.name}</title>
+                    <style>
+                        body { font-family: Arial; text-align: center; padding: 20px; }
+                        h2 { color: #2563eb; }
+                        .info { color: #666; margin: 10px 0; }
+                        img { border: 2px solid #2563eb; padding: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <h2>${student.name}</h2>
+                    <div class="info">المجموعة ${toArabicNumerals(student.group)}</div>
+                    <img src="${getQRUrl(student)}" width="250" height="250">
+                    <div class="info">${student.phone}</div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function openScanner() {
+            document.getElementById('scannerModal').classList.add('active');
+            document.getElementById('scanStatus').className = 'scan-status';
+            document.getElementById('scanStatus').textContent = '';
+            
+            setTimeout(() => {
+                startScanner();
+            }, 300);
+        }
+
+        function closeScanner() {
+            stopScanner();
+            document.getElementById('scannerModal').classList.remove('active');
+        }
+
+        function startScanner() {
+            if (html5QrcodeScanner) {
+                stopScanner();
+            }
+            
+            html5QrcodeScanner = new Html5Qrcode("qr-reader");
+            
+            const config = { 
+                fps: 10, 
+                qrbox: { width: 250, height: 250 },
+                aspectRatio: 1.0
+            };
+            
+            html5QrcodeScanner.start(
+                { facingMode: "environment" }, 
+                config,
+                onScanSuccess,
+                onScanFailure
+            ).catch(err => {
+                showScanStatus('تعذر تشغيل الكاميرا: ' + err, 'error');
+            });
+        }
+
+        function stopScanner() {
+            if (html5QrcodeScanner) {
+                html5QrcodeScanner.stop().then(() => {
+                    html5QrcodeScanner.clear();
+                    html5QrcodeScanner = null;
+                }).catch(err => console.log(err));
+            }
+        }
+
+        function onScanSuccess(decodedText, decodedResult) {
+            stopScanner();
+            
+            let studentId = null;
+            
+            if (decodedText.startsWith('SERVANT_ID:')) {
+                const match = decodedText.match(/SERVANT_ID:(\d+)/);
+                if (match) {
+                    studentId = parseInt(match[1]);
+                }
+            } else {
+                const numMatch = decodedText.match(/\d+/);
+                if (numMatch) {
+                    studentId = parseInt(numMatch[0]);
+                }
+            }
+            
+            if (studentId) {
+                const student = students.find(s => s.id === studentId);
+                if (student) {
+                    if (!student.present) {
+                        student.present = true;
+                        saveData();
+                        renderApp(document.getElementById('searchInput').value);
+                        showScanStatus(`✅ تم تسجيل حضور: ${student.name} (المجموعة ${toArabicNumerals(student.group)})`, 'success');
+                    } else {
+                        showScanStatus(`ℹ️ ${student.name} مسجل حضوره بالفعل`, 'success');
+                    }
+                } else {
+                    showScanStatus('❌ لم يتم العثور على خادم بهذا الرمز', 'error');
+                }
+            } else {
+                showScanStatus('❌ رمز QR غير صالح', 'error');
+            }
+            
+            setTimeout(() => {
+                const status = document.getElementById('scanStatus');
+                if (status.classList.contains('success')) {
+                    setTimeout(() => {
+                        startScanner();
+                    }, 1500);
+                }
+            }, 100);
+        }
+
+        function onScanFailure(error) {
+        }
+
+        function showScanStatus(message, type) {
+            const status = document.getElementById('scanStatus');
+            status.className = `scan-status ${type}`;
+            status.textContent = message;
+        }
+
+        function manualScanInput() {
+            stopScanner();
+            const id = prompt('أدخل رقم الخادم (ID):');
+            if (id) {
+                const studentId = parseInt(id);
+                const student = students.find(s => s.id === studentId);
+                if (student) {
+                    if (!student.present) {
+                        student.present = true;
+                        saveData();
+                        renderApp(document.getElementById('searchInput').value);
+                        showScanStatus(`✅ تم تسجيل حضور: ${student.name}`, 'success');
+                    } else {
+                        showScanStatus(`ℹ️ ${student.name} مسجل حضوره بالفعل`, 'success');
+                    }
+                } else {
+                    showScanStatus('❌ لم يتم العثور على خادم بهذا الرقم', 'error');
+                }
+            } else {
+                startScanner();
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.export-menu')) {
+                document.getElementById('exportDropdown').classList.remove('show');
+            }
+        });
+
+        document.getElementById('studentModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.getElementById('scannerModal').addEventListener('click', function(e) {
+            if (e.target === this) closeScanner();
+        });
+
+        document.getElementById('qrPreviewModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQRPreview();
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+
+        renderApp();
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول الخدام</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            width: 95%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>تسجيل دخول الخدام 🔐</h2>
+    <input type="email" id="email" placeholder="اسم الخادم" required>
+    <input type="password" id="password" placeholder="كلمة المرور" required>
+    <button onclick="handleLogin()">دخول</button>
+    <div id="message"></div>
+</div>
+
+<script>
+    function handleLogin() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const messageDiv = document.getElementById('message');
+
+
+        messageDiv.innerText = ''; 
+
+      
+    fetch('http://localhost:3000/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.servant) {
+                messageDiv.style.color = 'green';
+                messageDiv.innerText = data.message || 'تم تسجيل الدخول بنجاح!';
+                
+                localStorage.setItem('servantId', data.servant._id);
+                
+setTimeout(() => { window.location.href = '/index.html'; }, 1500);
+            } else {
+                messageDiv.style.color = 'red';
+                messageDiv.innerText = data.message || 'خطأ في البيانات';
+            }
+        })
+        .catch(err => {
+            console.error('Login Error:', err);
+            messageDiv.style.color = 'red';
+            messageDiv.innerText = 'تعذر الاتصال بالسيرفر';
+        });
+    }
+</script>
+
+</body>
+</html>
